@@ -4,204 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthony Hu</title>
-<meta name="description" content="Anthony Hu - Mathematics and Computer Science undergraduate at UC San Diego working on multimodal learning, LLM agents and embodied AI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<meta name="description" content="Anthony Hu, Mathematics and Computer Science undergraduate at UC San Diego. Research on LLM agents, multimodal learning and embodied AI.">
+<meta property="og:title" content="Anthony Hu">
+<meta property="og:description" content="Undergraduate researcher at UC San Diego working on LLM agents, multimodal learning and embodied AI.">
+<meta property="og:image" content="https://anthonyhu05.github.io/photo.jpg">
+<meta property="og:url" content="https://anthonyhu05.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182b49'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='18.5' cy='14' r='3' fill='%23ffcd00'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: "Hanken Grotesk"; src: url("assets/hanken.woff2") format("woff2");
+    font-weight: 100 900; font-display: swap;
+  }
   :root {
+    color-scheme: light dark;
     --bg: #ffffff;
-    --text: #1f2328;
-    --muted: #59636e;
-    --line: #e4e7eb;
-    --accent: #1a5fb4;
-    --chip: #f2f4f7;
+    --text: #1c2430;
+    --muted: #5a6675;
+    --line: #dfe4ea;
+    --head: #182b49;
+    --link: #00629b;
+    --tag-bg: #ffcd00;
+    --tag-text: #182b49;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #111316;
-      --text: #e6e8eb;
-      --muted: #9aa3ad;
-      --line: #2a2f36;
-      --accent: #7cb3ff;
-      --chip: #1c2026;
+      --bg: #10192a;
+      --text: #dfe5ee;
+      --muted: #9aa8bb;
+      --line: #2a3850;
+      --head: #ffffff;
+      --link: #7fc4ee;
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.65 "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 1.0625rem/1.6 "Hanken Grotesk", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 56px 20px 40px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  p { margin: 0 0 14px; }
 
-  header { display: flex; gap: 32px; align-items: center; }
-  .photo {
-    flex: 0 0 150px; width: 150px; height: 150px; border-radius: 50%;
-    object-fit: cover; background: var(--chip);
-    display: flex; align-items: center; justify-content: center;
-    font: 600 44px "Source Serif 4", Georgia, serif; color: var(--muted);
-  }
-  h1 {
-    font: 600 38px/1.15 "Source Serif 4", Georgia, serif;
-    margin: 0 0 6px; letter-spacing: -0.01em;
-  }
-  .role { color: var(--muted); margin: 0 0 4px; }
-  .email { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-weight: 500; font-size: 15px; }
-
-  section { margin-top: 44px; }
-  h2 {
-    font: 600 22px "Source Serif 4", Georgia, serif;
-    margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
-  }
-  p { margin: 0 0 12px; }
-  .note {
-    background: var(--chip); border-radius: 8px; padding: 10px 14px; font-size: 15px;
+  .page {
+    max-width: 1080px; margin: 0 auto; padding: 72px 32px 56px;
+    display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 56px;
   }
 
-  .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
-  .interests li { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
+  .side { position: sticky; top: 72px; align-self: start; }
+  .photo { display: block; width: 144px; height: 144px; border-radius: 6px; object-fit: cover; }
+  h1 { font-size: 2rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; color: var(--head); margin: 22px 0 6px; }
+  .role { color: var(--muted); font-size: 1rem; line-height: 1.45; margin: 0 0 18px; }
+  .links { list-style: none; margin: 0; padding: 0; font-size: 1rem; font-weight: 500; }
+  .links li + li { margin-top: 5px; }
 
-  .pub { margin-bottom: 18px; }
-  .pub .title { font-weight: 600; }
-  .pub .authors, .pub .venue { font-size: 15px; color: var(--muted); }
-  .pub .authors b { color: var(--text); }
-  .venue em { font-style: normal; }
+  section { margin-top: 52px; }
+  section:first-child { margin-top: -6px; }
+  h2 { font-size: 1.4375rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--head); margin: 0 0 18px; }
 
-  .exp { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin-bottom: 18px; }
-  .exp .org { font-weight: 600; }
-  .exp .date { color: var(--muted); font-size: 14px; white-space: nowrap; text-align: right; }
-  .exp .pos { color: var(--muted); font-size: 15px; grid-column: 1 / -1; }
-  .exp .desc { grid-column: 1 / -1; font-size: 15px; margin-top: 2px; }
+  .lede { font-size: 1.25rem; line-height: 1.5; color: var(--head); margin-bottom: 18px; }
 
-  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; padding: 5px 0; }
+  .news time { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  @media (max-width: 600px) {
-    .wrap { padding: 36px 16px 32px; }
-    header { flex-direction: column; text-align: center; gap: 18px; }
-    .photo { flex-basis: auto; width: 120px; height: 120px; font-size: 36px; }
-    .links { justify-content: center; }
-    h1 { font-size: 32px; }
-    .exp { grid-template-columns: 1fr; }
-    .exp .date { text-align: left; }
+  .pub { display: grid; grid-template-columns: 196px minmax(0, 1fr); column-gap: 26px; }
+  .pub + .pub { margin-top: 32px; }
+  .pub img { display: block; width: 196px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; margin-top: 4px; }
+  .pub h3 { font-size: 1.125rem; line-height: 1.38; font-weight: 650; color: var(--head); margin: 0 0 5px; text-wrap: pretty; }
+  .pub p { font-size: 1rem; line-height: 1.5; margin: 0 0 5px; }
+  .authors { color: var(--muted); }
+  .authors b { color: var(--text); font-weight: 650; }
+  .venue b { font-weight: 600; }
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); font-weight: 650; font-size: 0.9375rem; line-height: 1.45; padding: 0 8px; border-radius: 3px; margin-right: 6px; }
+  .pub .get a { margin-right: 16px; font-weight: 500; }
+
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .job + .job { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .job h3 { font-size: 1.125rem; line-height: 1.38; font-weight: 650; color: var(--head); margin: 0; }
+  .job .date { color: var(--muted); font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job .pos, .job .what { grid-column: 1 / -1; font-size: 1rem; margin: 0; }
+  .job .pos { color: var(--muted); }
+  .job .what { margin-top: 6px; line-height: 1.55; }
+
+  footer { grid-column: 2; margin-top: 60px; color: var(--muted); font-size: 0.9375rem; }
+
+  /* Wide screens: use the full window, two columns of content beside the sidebar. */
+  @media (min-width: 1180px) {
+    html { font-size: clamp(16px, 0.42vw + 10px, 20px); }
+    .page {
+      max-width: 2200px; padding: 3.5rem clamp(40px, 4vw, 96px) 2.5rem;
+      grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(40px, 4vw, 88px);
+    }
+    .side { top: 3.5rem; }
+    main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 3.6vw, 80px); row-gap: 3rem; }
+    section, section:first-child { margin-top: 0; }
+    #about { margin-top: -0.4rem; }
+    #publications, #research, #industry {
+      grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 2.25rem;
+      border-top: 1px solid var(--line); padding-top: 1.75rem;
+    }
+    #publications h2, #research h2, #industry h2 { grid-column: 1 / -1; margin: 0 0 -1rem; }
+    .pub { grid-template-columns: 12rem minmax(0, 1fr); column-gap: 1.5rem; align-content: start; }
+    .pub img { width: 100%; }
+    .pub + .pub { margin-top: 0; }
+    .job { align-content: start; }
+    .job + .job { margin-top: 0; padding-top: 0; border-top: 0; }
+    footer { margin-top: 3rem; }
   }
+  /* Smaller laptops: one paper per row, so titles are not squeezed next to the picture. */
+  @media (min-width: 1180px) and (max-width: 1379px) {
+    .pub { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .page { display: block; padding: 36px 20px 40px; max-width: 700px; }
+    .side { position: static; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 20px; align-items: center; margin-bottom: 34px; }
+    .photo { width: 96px; height: 96px; }
+    h1 { margin: 0 0 4px; font-size: 1.8125rem; }
+    .role { margin: 0; }
+    .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; }
+    .links li + li { margin-top: 0; }
+    section { margin-top: 44px; }
+    .lede { font-size: 1.1875rem; }
+  }
+  @media (max-width: 560px) {
+    .pub { display: block; }
+    .pub img { width: 100%; max-width: 320px; margin: 0 0 12px; }
+    .news li { grid-template-columns: 78px minmax(0, 1fr); column-gap: 12px; }
+    .job { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-  <header>
-    <!-- Put your photo next to this file as photo.jpg. Until then, initials show instead. -->
-    <img class="photo" src="photo.jpg" alt="Anthony Hu"
-         onerror="this.outerHTML='<div class=&quot;photo&quot; aria-hidden=&quot;true&quot;>AH</div>'">
+  <header class="side">
+    <img class="photo" src="photo.jpg" width="144" height="144" alt="Portrait of Anthony Hu">
     <div>
       <h1>Anthony Hu</h1>
-      <p class="role">B.S. Mathematics and Computer Science, UC San Diego</p>
-      <p class="email">anthonyhu1028 [at] gmail [dot] com</p>
-      <div class="links">
-        <a href="#" id="email-link">Email</a>
-        <a href="cv.pdf">CV</a>
-        <a href="https://scholar.google.com/citations?user=fmBLxjUAAAAJ">Google Scholar</a>
-        <a href="https://github.com/AnthonyHu05">GitHub</a>
-        <a href="https://www.linkedin.com/in/anthony-hu05">LinkedIn</a>
-      </div>
+      <p class="role">Mathematics and Computer Science, UC San Diego</p>
     </div>
+    <ul class="links">
+      <li><a href="#" id="email-link">Email</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=fmBLxjUAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/AnthonyHu05">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/anthony-hu05">LinkedIn</a></li>
+    </ul>
   </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I'm a third-year undergraduate at UC San Diego studying Mathematics and Computer Science. My research spans multimodal learning, LLM agents and embodied AI. I build benchmarks and models that test whether AI systems can perceive, act on time, and stay within scope in the real world.</p>
-    <p>At UCSD I work with Prof. Jingbo Shang and Prof. Jishen Zhao, and previously worked with Prof. Gert Cauwenberghs. In summer 2026 I was a machine learning research intern at JD.com, building data-cleaning models for a large video generation model.</p>
-    <p class="note">I'm looking for research or ML internships for Summer 2027 (June 15 - September 25).</p>
-    <ul class="interests">
-      <li>Multimodal LLMs</li>
-      <li>LLM Agents and Safety</li>
-      <li>Embodied AI</li>
-      <li>Egocentric Vision and Eye Tracking</li>
-      <li>Efficient Inference</li>
-    </ul>
-  </section>
+  <main>
+    <section id="about">
+      <p class="lede">I'm a third-year undergraduate working on LLM agents, multimodal learning and embodied AI. I build benchmarks and models that test whether AI systems look in the right place, act on time, and stay within what they were asked to do.</p>
+      <p>At UC San Diego I work with <a href="https://shangjingbo1226.github.io/">Prof. Jingbo Shang</a> and <a href="https://jishenzhao.github.io/">Prof. Jishen Zhao</a>, and previously worked with <a href="https://isn.ucsd.edu/">Prof. Gert Cauwenberghs</a>. In summer 2026 I was a machine learning research intern at JD.com, where I built data-cleaning models for a 200B video generation model.</p>
+      <p>I'm looking for a research or machine learning internship for summer 2027, from June 14 to September 24.</p>
+    </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time datetime="2026-12">Dec 2026</time><span>GazeField was accepted to <a href="https://chi2027.acm.org/">CHI 2027</a>, held in Pittsburgh in May.</span></li>
+        <li><time datetime="2026-11">Nov 2026</time><span>RoboClock is out on <a href="https://arxiv.org/abs/2611.32233">arXiv</a>, with a <a href="https://roboclockai.github.io/">project page</a> and code.</span></li>
+        <li><time datetime="2026-06">Jun 2026</time><span>Started a research internship at JD.com in Beijing.</span></li>
+      </ul>
+    </section>
 
-    <div class="pub">
-      <div class="title">EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses</div>
-      <div class="authors">Y. Zhang, Y. Tian, G. Chen, <b>A. L. Hu</b>, et al.</div>
-      <div class="venue"><em>Under review</em></div>
-    </div>
+    <section id="publications">
+      <h2>Publications</h2>
 
-    <div class="pub">
-      <div class="title">RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence</div>
-      <div class="authors">Y. Zhao, <b>A. L. Hu</b>, Z. Huang, et al.</div>
-      <div class="venue"><em>arXiv preprint arXiv:2611.32233, 2026</em> &middot; <a href="https://arxiv.org/abs/2611.32233">Paper</a> &middot; <a href="https://roboclockai.github.io/">Project</a></div>
-    </div>
+      <article class="pub">
+        <img src="assets/gazefield.svg" width="196" height="131" alt="Diagram: drifted gaze points pulled back onto a personal gaze template">
+        <div>
+          <h3>GazeField: Fast In-Session Eye-Tracking Realignment for AI Glasses via Natural Head Motion and a Personalized Gaze Template</h3>
+          <p class="authors">Y. Zhang, <b>A. L. Hu</b>, Y. Xu, et al.</p>
+          <p class="venue"><span class="tag">CHI 2027</span> To appear</p>
+          <p>Eye trackers drift as glasses shift on the face. GazeField realigns them during use, from ordinary head motion and a template of the wearer's own gaze.</p>
+        </div>
+      </article>
 
-    <div class="pub">
-      <div class="title">GazeField: Fast In-Session Eye-Tracking Realignment for AI Glasses via Natural Head Motion and a Personalized Gaze Template</div>
-      <div class="authors">Y. Zhang, <b>A. L. Hu</b>, Y. Xu, et al.</div>
-      <div class="venue"><em>Under review</em></div>
-    </div>
+      <article class="pub">
+        <img src="assets/roboclock.webp" width="196" height="131" alt="Two robot arms playing timed chess in the RoboClock simulator">
+        <div>
+          <h3>RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence</h3>
+          <p class="authors">Yujie Zhao, <b>Anthony L. Hu</b>, Zimeng Huang, Zhijing Wu, Luobin Wang, Richard Li, Shrivas Sudharsan, Henrik I. Christensen, Jishen Zhao</p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <p>60 manipulation tasks where the right action fails if it comes at the wrong time. The best of 30+ methods succeeds only 8.3% of the time once inference latency counts.</p>
+          <p class="get"><a href="https://arxiv.org/abs/2611.32233">Paper</a><a href="https://roboclockai.github.io/">Project page</a><a href="https://github.com/roboclockai/roboclock">Code</a></p>
+        </div>
+      </article>
 
-    <div class="pub">
-      <div class="title">Sub-Nanogram Resolution Measurement of Inertial Mass and Density Using Magnetic-Field-Guided Bubble Microthruster</div>
-      <div class="authors">L. Wang, M. Sheng, L. Chen, ..., <b>A. L. Hu</b>, ..., X. Zheng</div>
-      <div class="venue"><em>Advanced Science</em>, 2024, 11, 2403867</div>
-    </div>
-  </section>
+      <article class="pub">
+        <img src="assets/egopva.svg" width="196" height="131" alt="Diagram: one moment in a video marked as needing a close look, with a small target box">
+        <div>
+          <h3>EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses</h3>
+          <p class="authors">Y. Zhang, Y. Tian, G. Chen, <b>A. L. Hu</b>, et al.</p>
+          <p class="venue">Under review</p>
+          <p>A benchmark of the moments when a person wearing AI glasses has to look closely, and the exact spot they need to look at.</p>
+        </div>
+      </article>
 
-  <section id="experience">
-    <h2>Research and Experience</h2>
+      <article class="pub">
+        <img src="assets/microthruster.svg" width="196" height="131" alt="Diagram: a collapsing bubble at a tube opening pushes a small particle">
+        <div>
+          <h3>Sub-Nanogram Resolution Measurement of Inertial Mass and Density Using Magnetic-Field-Guided Bubble Microthruster</h3>
+          <p class="authors">Leilei Wang, Minjia Sheng, Li Chen, et al., including <b>Anthony L. Hu</b></p>
+          <p class="venue">Advanced Science, 2024</p>
+          <p>Weighs microscopic particles by pushing them with a collapsing bubble and filming how they move.</p>
+          <p class="get"><a href="https://doi.org/10.1002/advs.202403867">Paper</a></p>
+        </div>
+      </article>
+    </section>
 
-    <div class="exp">
-      <div class="org">Shang Data Lab, UC San Diego</div>
-      <div class="date">Oct 2026 - Present</div>
-      <div class="pos">Undergraduate Researcher, with Prof. Jingbo Shang</div>
-      <div class="desc">Leading a 200-task benchmark for explicit and implicit overscope in LLM agents across terminal, coding and computer-use environments, built from real incident reports; evaluated 12 open and closed models.</div>
-    </div>
+    <section id="research">
+      <h2>Research</h2>
 
-    <div class="exp">
-      <div class="org">STABLE Lab, UC San Diego</div>
-      <div class="date">Oct 2026 - Present</div>
-      <div class="pos">Undergraduate Researcher, with Prof. Jishen Zhao</div>
-      <div class="desc">RoboClock: designed time-critical sports and game tasks in Isaac Sim and benchmarked 8 state-of-the-art VLA policies on timing. Also studying the cost and reliability of self-improving agents.</div>
-    </div>
+      <article class="job">
+        <h3>Shang Data Lab, UC San Diego</h3>
+        <span class="date">Oct 2026 to present</span>
+        <p class="pos">Undergraduate Researcher with Prof. Jingbo Shang, in collaboration with Meta</p>
+        <p class="what">I co-developed a benchmark of 100 terminal and computer-use tasks that measures overscope, when an LLM agent takes actions the user never authorized. We evaluated 16 models over 6,700+ runs. I now run the reinforcement learning experiments that train agents to stay in scope.</p>
+      </article>
 
-    <div class="exp">
-      <div class="org">Integrated Systems Neuroengineering Lab, UC San Diego</div>
-      <div class="date">Jan 2026 - Nov 2026</div>
-      <div class="pos">Undergraduate Researcher, with Prof. Gert Cauwenberghs</div>
-      <div class="desc">Egocentric attention on AI glasses: co-built EgoPVA, a benchmark of when and where wearers must look closely (220 recordings, 23.9 h of video, IMU, gaze and EEG), and led LoRA fine-tuning of Qwen VLMs that raised accuracy from 67.2% to 87.2%. Built screen-free gaze calibration (65% faster setup) and a quantized pupil segmentation model (50.7x faster on CPU).</div>
-    </div>
+      <article class="job">
+        <h3>STABLE Lab, UC San Diego</h3>
+        <span class="date">Oct 2026 to present</span>
+        <p class="pos">Undergraduate Researcher with Prof. Jishen Zhao</p>
+        <p class="what">For RoboClock, I designed 10 time-critical sports and game tasks in Isaac Sim and ran the evaluation of 8 robot policies. I also study self-improving agents: what they cost, and whether LLMs can design benchmarks that rank other models correctly.</p>
+      </article>
 
-    <div class="exp">
-      <div class="org">JD.com, Multimodal Laboratory</div>
-      <div class="date">Jun 2026 - Sep 2026</div>
-      <div class="pos">Machine Learning Research Intern, Beijing</div>
-      <div class="desc">Built and deployed SVT (Semantic Video Transition Detector) to clean the ~1.1B-video pretraining corpus of a 200B video generation model, reaching 96.3% F1 on a 2,288-video benchmark.</div>
-    </div>
+      <article class="job">
+        <h3>Integrated Systems Neuroengineering Lab, UC San Diego</h3>
+        <span class="date">Jan 2026 to Nov 2026</span>
+        <p class="pos">Undergraduate Researcher with Prof. Gert Cauwenberghs</p>
+        <p class="what">I worked on eye tracking and visual attention for AI glasses. For EgoPVA I led LoRA fine-tuning of Qwen vision-language models, raising accuracy from 67.2% to 87.2%. For GazeField I helped cut calibration setup time by 65%, and built a quantized pupil segmentation model that runs 50.7x faster on CPU.</p>
+      </article>
 
-    <div class="exp">
-      <div class="org">Zhejiang University, Department of Engineering Mechanics</div>
-      <div class="date">Aug 2025 - Oct 2025</div>
-      <div class="pos">Research Assistant</div>
-      <div class="desc">Graph neural networks for molecular property prediction.</div>
-    </div>
+      <article class="job">
+        <h3>Zhejiang University, Department of Engineering Mechanics</h3>
+        <span class="date">Aug 2025 to Oct 2025</span>
+        <p class="pos">Research Assistant</p>
+        <p class="what">Graph neural networks for molecular property prediction.</p>
+      </article>
+    </section>
 
-    <div class="exp">
-      <div class="org">London Stock Exchange Group (LSEG), Data &amp; Analytics</div>
-      <div class="date">Jun 2025 - Sep 2025</div>
-      <div class="pos">Software Engineer Intern, Beijing</div>
-      <div class="desc">Cut a financial data pipeline's runtime by 40% for 38K+ securities with async Python.</div>
-    </div>
-  </section>
+    <section id="industry">
+      <h2>Industry</h2>
 
-  <footer>Last updated November 2026</footer>
+      <article class="job">
+        <h3>JD.com, Multimodal Laboratory</h3>
+        <span class="date">Jun 2026 to Sep 2026</span>
+        <p class="pos">Machine Learning Research Intern, Beijing</p>
+        <p class="what">I built and deployed SVT (Semantic Video Transition Detector), which cleans the pretraining data of a 200B video generation model. It reaches 96.3% F1 on a 2,288-video benchmark I built, and has processed about 1.1 billion clips in production.</p>
+      </article>
+
+      <article class="job">
+        <h3>London Stock Exchange Group (LSEG), Data &amp; Analytics</h3>
+        <span class="date">Jun 2025 to Sep 2025</span>
+        <p class="pos">Software Engineer Intern, Beijing</p>
+        <p class="what">I cut a daily securities data pipeline from 20 hours to 12, across more than 38,000 securities.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>Last updated December 2026</footer>
 </div>
 <script>
   // Build the address at click time so it never appears whole in the page source.
